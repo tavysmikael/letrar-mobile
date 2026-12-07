@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "locale": "pt-BR",
+  "instructions": [
+    {
+      "id": "onboarding-welcome",
+      "role": "instruction",
+      "objective": "Apresentar acolhimento e início",
+      "text": "Boas-vindas ao Letrar. Aqui você aprende no seu ritmo. Para começar, toque no botão com a seta."
+    },
+    {
+      "id": "onboarding-practice",
+      "role": "instruction",
+      "objective": "Demonstrar repetição de orientação",
+      "text": "Toque no botão com o símbolo de som para ouvir de novo. Você pode repetir quantas vezes quiser. Depois, toque na seta para continuar."
+    },
+    {
+      "id": "onboarding-profile",
+      "role": "instruction",
+      "objective": "Selecionar perfil por símbolo sem cadastro",
+      "text": "Escolha um símbolo para o seu espaço. Toque no sol, na folha ou na casa. Depois, toque no botão com a marca de confirmação."
+    },
+    {
+      "id": "onboarding-ready",
+      "role": "feedback",
+      "objective": "Confirmar persistência sem prometer lições prontas",
+      "text": "Seu espaço está preparado. Seu símbolo fica guardado neste aparelho. As atividades de leitura ainda estão em preparação."
+    },
+    {
+      "id": "settings-help",
+      "role": "instruction",
+      "objective": "Orientar preferências e privacidade",
+      "text": "Aqui você pode escolher ouvir as orientações automaticamente ou rever as boas-vindas. Seus dados ficam neste aparelho."
+    },
+    {
+      "id": "error-retry",
+      "role": "feedback",
+      "objective": "Orientar recuperação de falha",
+      "text": "Não conseguimos concluir agora. Toque na seta circular para tentar novamente. Seus dados não foram apagados."
+    }
+  ]
+}
