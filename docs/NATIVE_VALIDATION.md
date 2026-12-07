@@ -1,6 +1,6 @@
 # Roteiro de validação nativa — Fase 1
 
-Estado: **não executado**. Nenhum aparelho foi disponibilizado nesta sessão. Este roteiro distingue exploração em desenvolvimento de aceitação offline após instalação.
+Estado: **execução pendente**. Em 2026-12-07 o responsável informou possuir um Android físico. Modelo, versão do sistema e resultados ainda precisam ser informados. Este roteiro distingue exploração em desenvolvimento de aceitação offline após instalação.
 
 ## 1. Explorar a interface em desenvolvimento
 

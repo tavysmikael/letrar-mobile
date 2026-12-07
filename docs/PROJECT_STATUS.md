@@ -52,6 +52,6 @@ Branch de entrega: chore/project-foundation, no remote autorizado. gh não auten
 ## Próximas tarefas
 
 Na continuação, a regressão de formatação foi reproduzida e corrigida: o registro de áudio agora é validado pela sintaxe e pela associação exata ID/arquivo. npm run test:tools passou com oito testes; typecheck, lint e check de áudio de desenvolvimento também passaram. A indisponibilidade de simctl/adb e de login gh foi reconfirmada.
-Roteiro nativo em NATIVE_VALIDATION.md. O aparelho para execução está a definir; nenhum teste físico foi realizado e nenhum áudio foi aprovado automaticamente.
+Roteiro nativo em NATIVE_VALIDATION.md. Em 2026-12-07 o responsável confirmou um Android físico. O servidor Expo Go foi iniciado em LAN; conexão e resultado no aparelho ainda não foram confirmados. Nenhum teste físico é declarado aprovado e nenhum áudio foi aprovado automaticamente.
 
 Importar e revisar gravações, disponibilizar aparelho/toolchain e executar roteiro nativo. A fase permanece aberta até esses critérios. Aprovação de Fase 1 não autoriza Fase 2, serviços pagos ou publicação.

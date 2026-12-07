@@ -63,3 +63,9 @@ Correção: análise sintática TypeScript sem importar/executar o registro; val
 Verificações executadas: oito testes de ferramentas aprovados (sete novos e o cenário integrado ampliado), typecheck e lint sem avisos. O teste integrado confirma falha por falta de revisão e por referências incorretas; o caso de aprovação usa exclusivamente metadados/amostras artificiais em pasta temporária, nunca gravações do app.
 O check de desenvolvimento continua informando seis gravações ausentes. Ferramentas nativas e gh continuam indisponíveis/não autenticados. Não houve teste físico ou aprovação humana de áudio.
 O [roteiro nativo](NATIVE_VALIDATION.md) documenta a exploração com Expo Go e a aceitação separada em build própria, sem marcar casos planejados como executados.
+
+## Preparação do Android — 2026-12-07
+
+O responsável informou ter Android físico; modelo e versão ainda pendentes. Servidor Metro iniciado com npm start -- --go --lan e endereço local emitido. Isso não comprova conexão ou abertura no aparelho; aguardar retorno do responsável.
+O iniciador de tarefas do editor retornou No invocation context; o servidor foi iniciado pelo terminal e mantido ativo para o teste.
+O Expo atualizou o include do tsconfig e removeu expo-env.d.ts, antes declarado manualmente. A alteração automática foi revisada; não houve mudança de regras de domínio ou persistência.
