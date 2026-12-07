@@ -20,7 +20,7 @@ const defaultProfile: LocalProfile = {
   id: 'local-profile',
   icon: 'sun',
   stage: 'welcome',
-  autoplay: false,
+  autoplay: true,
 };
 
 export class SqliteProfileRepository implements ProfileRepository {
@@ -40,7 +40,7 @@ export class SqliteProfileRepository implements ProfileRepository {
         'INSERT OR IGNORE INTO user_preferences(profile_id, onboarding_stage, autoplay) VALUES (?, ?, ?)',
         defaultProfile.id,
         defaultProfile.stage,
-        0,
+        Number(defaultProfile.autoplay),
       );
     });
     const row = rowSchema.parse(

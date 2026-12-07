@@ -53,3 +53,5 @@ Xcode command-line tools disponível, mas simctl ausente; adb não encontrado. g
 - a77bb64 — onboarding, perfil SQLite e componentes.
 
 Os hooks de lint-staged e commitlint executaram com sucesso nos três commits. A configuração foi consultada na documentação oficial de EAS/GitHub Actions; nenhum job remoto é apresentado como aprovado sem observação do resultado.
+
+Revisão final: o perfil novo passou a iniciar com orientação automática ativada, sem alterar preferências existentes ou migrações publicadas. O teste de reabertura verifica que desativá-la permanece salvo. Primeiro envio da branch concluído em 3bad304; a correção de orientação é registrada em commit adicional.

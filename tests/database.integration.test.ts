@@ -48,11 +48,12 @@ test('profile, stage and preferences survive a real SQLite close/reopen', async 
     let repository = new SqliteProfileRepository(database);
     const profile = await repository.loadOrCreate();
     assert.equal(profile.stage, 'welcome');
+    assert.equal(profile.autoplay, true);
     await repository.save({
       ...profile,
       icon: 'leaf',
       stage: 'ready',
-      autoplay: true,
+      autoplay: false,
     });
     sqlite.close();
     sqlite = new DatabaseSync(file);
@@ -63,7 +64,7 @@ test('profile, stage and preferences survive a real SQLite close/reopen', async 
       ...profile,
       icon: 'leaf',
       stage: 'ready',
-      autoplay: true,
+      autoplay: false,
     });
     assert.equal(
       sqlite.prepare('SELECT COUNT(*) AS count FROM schema_migrations').get()
