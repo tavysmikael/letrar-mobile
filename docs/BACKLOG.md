@@ -6,7 +6,7 @@ Gestão inicial versionada; sem duplicação em Issues/Projects. Estados: conclu
 | --- | --- | --- | --- | --- | --- |
 | F0-01 / Descoberta | Inspecionar pasta, ferramentas e Git preservando usuário | P0 | Nenhuma | Diagnóstico real em PROJECT_STATUS.md | Concluída |
 | F0-02 / Planejamento | Definir MVP, fronteiras, fontes, riscos e fases | P0 | F0-01 | PRODUCT, REQUIREMENTS, ADRs e ROADMAP coerentes | Concluída |
-| F0-03 / Repositório | Versionar e enviar documentação ao remote autorizado | P1 | F0-02 | Commit real e resultado de push registrados | Planejada |
+| F0-03 / Repositório | Versionar e enviar documentação ao remote autorizado | P1 | F0-02 | Commit e684bbe e push de docs/discovery-planning concluídos; verificações em PROJECT_STATUS.md | Concluída |
 | F1-00 / Ambiente | Confirmar aprovação da fase e compatibilidade da stack | P0 | Aprovação Fase 1 | SDK/Node/módulos resolvidos, licenças registradas, doctor sem incompatibilidade não explicada | Planejada |
 | F1-01 / Fundação | Inicializar Expo/Router e TypeScript strict preservando docs | P0 | F1-00 | App abre; rotas mínimas; npm lock único; scripts reais | Planejada |
 | F1-02 / Qualidade | Lint, formato, Jest, RNTL, hooks e CI | P1 | F1-01 | CI reproduzível npm ci; falha real bloqueia; permissões read-only | Planejada |
