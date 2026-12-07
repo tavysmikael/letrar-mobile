@@ -3,6 +3,8 @@ node_modules/
 .expo/
 dist/
 coverage/
+android/
+ios/
 *.log
 .DS_Store
 .env
