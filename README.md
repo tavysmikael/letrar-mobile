@@ -2,28 +2,48 @@
 
 Learn to read. Transform your path.
 
-Letrar is a planned offline-first literacy app for Brazilian youth and adults, with a shared Android/iOS codebase. It aims to support autonomy through reading, progressively integrated writing and practical mathematics.
+An offline-first literacy app for Brazilian youth and adults, built for Android and iOS. It aims to support reading, progressively integrated writing and practical mathematics without an account, advertising or a backend.
 
-**Status: Phase 0 planning delivered; no executable app yet.** Educational effectiveness, accessibility and device compatibility have not been validated. Development is AI-assisted with decisions recorded for review.
+**Status: Phase 1 foundation implemented; acceptance pending recordings and device validation.** There are no literacy lessons yet. Six local narration files are still missing; development reports this explicitly and distribution checks fail. Educational effectiveness has not been validated.
 
-## Intended experience
-No account, advertising, subscription, backend or mandatory connectivity. Repeatable bundled audio, large touch targets, respectful feedback and saved local progress. The first reading MVP is planned for Phase 2; writing and mathematics expand later.
+## Implemented foundation
 
-## Technical direction
-Expo / React Native, strict TypeScript, Expo Router, SQLite and bundled audio. A modular monolith separates presentation, application, domain and infrastructure. No dependencies are installed.
+- Expo Router navigation and a three-step onboarding with local symbol selection.
+- SQLite migration, atomic profile/preferences updates and onboarding resumption.
+- Accessible initial components, font scaling, large touch targets and respectful error recovery.
+- Central audio management, screen-reader-aware autoplay and a licensed-recording import/provider pipeline.
+- Strict TypeScript, lint/format checks, Jest/RNTL, real desktop SQLite integration tests, Git hooks and GitHub Actions configuration.
 
-## Getting started
-There are no install, run or test scripts yet. See [development setup](docs/DEVELOPMENT.md) and the [Phase 1 plan](docs/PHASE_1_PLAN.md). Do not run project-generation commands over this directory without preserving existing documentation.
+## Run locally
 
-## Project documentation
-- [Product and MVP](docs/PRODUCT.md)
-- [Requirements](docs/REQUIREMENTS.md)
-- [Architecture and diagrams](docs/ARCHITECTURE.md)
-- [Pedagogy and sources](docs/PEDAGOGY.md)
-- [Roadmap](docs/ROADMAP.md) and [prioritized backlog](docs/BACKLOG.md)
-- [Current status and blockers](docs/PROJECT_STATUS.md)
-- [Contributing](CONTRIBUTING.md)
-- [Português brasileiro](README.pt-BR.md)
+Use Node 24.20.0 and npm 11.
+
+```sh
+npm ci
+npm start
+```
+
+Use a compatible Expo Go for development or a development build. Expo Go/Metro access does not prove offline-from-installation behavior. Local native tools are needed for simulator/emulator execution; see [setup](docs/DEVELOPMENT.md).
+
+```sh
+npm run format:check
+npm run lint
+npm run typecheck
+npm run test:coverage
+npm run test:database
+npm run test:tools
+npm run content:validate
+npm run audio:inventory
+```
+
+`npm run release:check` intentionally fails until actual licensed/reviewed recordings are imported. [Audio instructions](tools/audio/README.md) explain how to supply them.
+
+## Architecture and roadmap
+
+Expo SDK 58 / React Native 0.88 / React 19.3, strict TypeScript, Expo Router, expo-sqlite, expo-audio and Zod. A modular mobile monolith separates presentation, application, domain and infrastructure.
+See [product](docs/PRODUCT.md), [architecture](docs/ARCHITECTURE.md), [pedagogy](docs/PEDAGOGY.md), [roadmap](docs/ROADMAP.md), [backlog](docs/BACKLOG.md), [current status](docs/PROJECT_STATUS.md) and [Português](README.pt-BR.md).
 
 ## Limitations and licensing
-No builds, screenshots, user studies, learning outcomes or performance measurements exist yet. MIT is proposed for original code, pending owner confirmation; no license grant is implied. Third-party content requires separate review; see [notices](THIRD_PARTY_NOTICES.md). The provisional name has not been legally cleared.
+
+No native APK/IPA, device/offline/accessibility certification, user studies or learning outcomes are claimed. No app publication or paid service was initiated. Development is AI-assisted with recorded decisions and review.
+MIT for original code is proposed, pending owner confirmation; no license grant is implied. [Third-party notices](THIRD_PARTY_NOTICES.md) distinguish dependency licenses. The provisional commercial name has not been legally cleared.

@@ -1,8 +1,9 @@
 # Plano detalhado da Fase 1
 
-Estado: proposta aguardando aprovação. Nenhum comando de geração/instalação foi executado.
+Estado: autorizado pelo responsável em 2026-12-06. Fundação implementada; critério de saída ainda pendente de gravações revisadas e execução nativa. Ver [evidências](PHASE_1_EVIDENCE.md).
 
 ## Ordem de execução
+
 1. F1-00: confirmar SDK estável e matriz oficial, Node LTS e suporte Android/iOS. Revalidar fontes de DEVELOPMENT.md; fixar versões resolvidas. Revisar manutenção/licenças. Verificar dispositivos disponíveis e autenticação para PR.
 2. F1-01: criar scaffold Expo com Router em pasta temporária e integrar sem sobrescrever documentos. Ativar strict; centralizar marca/i18n; usar npm e um package-lock.json.
 3. F1-02: introduzir ESLint/Prettier, jest-expo e RNTL compatíveis; Husky/lint-staged/commitlint; CI com npm ci, formato, lint, tipos e testes. Acrescentar content:validate quando existir validador. Nenhum workflow de build remoto automático.
@@ -13,11 +14,13 @@ Estado: proposta aguardando aprovação. Nenhum comando de geração/instalaçã
 8. F1-07: configurar perfis EAS development/preview/production sem disparar serviço; gerar build local quando toolchain permitir. Verificar instalação limpa offline, reinício, background, áudio, TalkBack/VoiceOver e registrar evidências. Atualizar docs, commit/push e relatório antes de solicitar Fase 2.
 
 ## Contratos de qualidade
+
 Scripts previstos, a criar e verificar: npm start, npm run format:check, npm run lint, npm run typecheck, npm test, npm run test:coverage, npm run content:validate.
 CI: checkout, Node fixado, npm ci e checks; permissões contents:read. Sem segredos no cliente.
 Não declarar Fase 1 concluída apenas com testes mockados: áudio real empacotado e persistência precisam de execução em build.
 
 ## Dependências humanas e limites
+
 Áudios de onboarding precisam ser produzidos/licenciados e revisados. Sem isso, registrar bloqueio; TTS do aparelho não satisfaz primeiro uso offline.
 Aprovação da Fase 1 não aprova serviços pagos, publicação nem Fase 2.
 Licença MIT continua pendente e pode ser decidida separadamente.
