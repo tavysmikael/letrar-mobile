@@ -1,0 +1,16 @@
+# Development and local build artifacts
+node_modules/
+.expo/
+dist/
+coverage/
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+*.p12
+*.mobileprovision
+# Preserve user clipboard artifacts locally
+*.textClipping
