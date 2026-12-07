@@ -23,6 +23,7 @@ npm run audio:import -- onboarding-welcome /caminho/gravacao.wav /caminho/metada
 O importador cria assets/audio/onboarding-welcome.wav, adiciona checksum/hash da instrução ao manifesto e gera require estático no registro Metro. Não sobrescreve gravação existente. IDs com texto alterado pedem nova versão/revisão; gravações anteriores ficam preservadas.
 Depois de escutar e verificar o arquivo real, o revisor altera review para status approved, reviewer (identificador público autorizado) e date (YYYY-MM-DD). Isso é uma declaração humana, não aprovação automática do programa. Não marque a si próprio como revisor se não houve avaliação.
 O validador rejeita checksum alterado, texto desatualizado, duração divergente, IDs desconhecidos/duplicados, caminho inválido, arquivo ausente e falta de revisão.
+O registro Metro é lido como sintaxe TypeScript, sem executar seu código. A validação compara cada ID ao require literal do arquivo correspondente, aceita formatação/aspas equivalentes e rejeita comentários usados como referência, IDs duplicados, entradas extras e expressões dinâmicas. As ferramentas usam o TypeScript já instalado como dependência de desenvolvimento; execute npm ci completo antes de usá-las.
 
 ## Provedor de síntese opcional
 

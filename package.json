@@ -19,7 +19,7 @@
     "test": "jest --runInBand",
     "test:coverage": "jest --runInBand --coverage",
     "test:database": "node --test tests/database.integration.test.ts",
-    "test:tools": "node --test tests/audio-pipeline.integration.test.ts",
+    "test:tools": "node --test tests/audio-pipeline.integration.test.ts tests/audio-registry.integration.test.ts",
     "content:validate": "node tools/content/validate.ts",
     "audio:inventory": "node tools/audio/pipeline.ts inventory",
     "audio:import": "node tools/audio/pipeline.ts import",

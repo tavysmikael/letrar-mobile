@@ -55,3 +55,11 @@ Xcode command-line tools disponível, mas simctl ausente; adb não encontrado. g
 Os hooks de lint-staged e commitlint executaram com sucesso nos três commits. A configuração foi consultada na documentação oficial de EAS/GitHub Actions; nenhum job remoto é apresentado como aprovado sem observação do resultado.
 
 Revisão final: o perfil novo passou a iniciar com orientação automática ativada, sem alterar preferências existentes ou migrações publicadas. O teste de reabertura verifica que desativá-la permanece salvo. Primeiro envio da branch concluído em 3bad304; a correção de orientação é registrada em commit adicional.
+
+## Continuação — 2026-12-07
+
+Base 4ca89fb; branch fix/audio-bundle-validation. O teste de regressão demonstrou que o validador rejeitava o registro após o Prettier trocar aspas. A busca por texto também não verificava a ligação entre a chave e o arquivo.
+Correção: análise sintática TypeScript sem importar/executar o registro; validação de chaves e require literais contra o manifesto. Rejeita caminhos trocados, duplicações, recursos extras, código dinâmico e referências apenas em comentários.
+Verificações executadas: oito testes de ferramentas aprovados (sete novos e o cenário integrado ampliado), typecheck e lint sem avisos. O teste integrado confirma falha por falta de revisão e por referências incorretas; o caso de aprovação usa exclusivamente metadados/amostras artificiais em pasta temporária, nunca gravações do app.
+O check de desenvolvimento continua informando seis gravações ausentes. Ferramentas nativas e gh continuam indisponíveis/não autenticados. Não houve teste físico ou aprovação humana de áudio.
+O [roteiro nativo](NATIVE_VALIDATION.md) documenta a exploração com Expo Go e a aceitação separada em build própria, sem marcar casos planejados como executados.

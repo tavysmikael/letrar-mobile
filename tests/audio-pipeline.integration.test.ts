@@ -4,6 +4,8 @@ import { mkdtemp, mkdir, readFile, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { resolve, join } from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { format } from 'prettier';
+import { audioManifestSchema } from '../src/content/schema.ts';
 
 const pipeline = resolve('tools/audio/pipeline.ts');
 test('pipeline rejects missing resources, imports real-format files and preserves reviewed source files', async () => {
@@ -75,9 +77,48 @@ test('pipeline rejects missing resources, imports real-format files and preserve
     );
     assert.equal(imported.status, 0, imported.stderr);
     assert.equal(run('check').status, 0);
+    const registryPath = join(folder, 'src/core/audio/bundled-audio.ts');
+    const registry = await readFile(registryPath, 'utf8');
+    await writeFile(
+      registryPath,
+      await format(registry, { parser: 'typescript', singleQuote: true }),
+    );
+    const formatted = run('check');
+    assert.equal(formatted.status, 0, formatted.stderr);
     const unreviewed = run('validate');
     assert.equal(unreviewed.status, 1);
     assert.match(unreviewed.stderr, /human review required/);
+    // Approval is synthetic test metadata, confined to this temporary fixture.
+    const manifestPath = join(folder, 'src/content/audio-manifest.json');
+    const approvedFixture = audioManifestSchema.parse(
+      JSON.parse(await readFile(manifestPath, 'utf8')),
+    );
+    approvedFixture.assets[0]!.review = {
+      status: 'approved',
+      reviewer: 'automated-test-fixture-only',
+      date: '2026-12-07',
+    };
+    await writeFile(manifestPath, JSON.stringify(approvedFixture));
+    assert.equal(run('validate').status, 0);
+    const formattedRegistry = await readFile(registryPath, 'utf8');
+    await writeFile(
+      registryPath,
+      '// "test-instruction" assets/audio/test-instruction.wav\nexport const bundledAudio = {};',
+    );
+    const commentOnly = run('validate');
+    assert.equal(commentOnly.status, 1);
+    assert.match(commentOnly.stderr, /incorrect static bundle reference/);
+    await writeFile(
+      registryPath,
+      formattedRegistry.replace(
+        'assets/audio/test-instruction.wav',
+        'assets/audio/other.wav',
+      ),
+    );
+    const wrongRecording = run('validate');
+    assert.equal(wrongRecording.status, 1);
+    assert.match(wrongRecording.stderr, /incorrect static bundle reference/);
+    await writeFile(registryPath, formattedRegistry);
     assert.match(
       run('import', 'test-instruction', 'fixture.wav', 'metadata.json').stdout,
       /preserved existing/,

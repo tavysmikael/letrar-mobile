@@ -18,6 +18,7 @@ import {
   sha256,
   type AudioProvider,
 } from './lib.ts';
+import { validateBundledAudioRegistry } from './registry.ts';
 
 const content = contentSchema.parse(
   JSON.parse(await readFile('src/content/onboarding.json', 'utf8')),
@@ -61,17 +62,13 @@ async function validate(requireApproved: boolean) {
     }
   }
   const registry = await readFile(registryPath, 'utf8');
+  issues.push(...validateBundledAudioRegistry(registry, manifest.assets));
   for (const instruction of content.instructions) {
     const asset = manifest.assets.find((value) => value.id === instruction.id);
     if (!asset) {
       if (requireApproved) issues.push(`${instruction.id}: missing recording`);
       continue;
     }
-    if (
-      !registry.includes(JSON.stringify(asset.id)) ||
-      !registry.includes(asset.file)
-    )
-      issues.push(`${asset.id}: missing static bundle reference`);
     if (requireApproved && asset.review.status !== 'approved')
       issues.push(`${asset.id}: human review required`);
   }
